@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MET Engineering College - C.S.E Department Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">MET</div>
+            <h1 class="college-name">MET ENGINEERING COLLEGE</h1>
+            <h2 class="department">C.S.E DEPARTMENT</h2>
+        </div>
+        
+        <div class="form-container">
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">Enter your Email</label>
+                    <input type="email" id="email" placeholder="Enter your college email" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <div class="user-type">
+                    <input type="checkbox" id="student">
+                    <label for="student">Login as Student</label>
+                </div>
+                
+                <button type="submit" class="btn">Login</button>
+            </form>
+            
+            <div class="footer">
+                <p>&copy; 2023 MET Engineering College, C.S.E Department</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const isStudent = document.getElementById('student').checked;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Simulate login process
+            const userType = isStudent ? 'Student' : 'Faculty';
+            alert(`Login successful! Welcome, ${userType}`);
+            
+            // In a real application, this would redirect to the dashboard
+            // window.location.href = '/dashboard';
+        });
+    </script>
+</body>
+</html>

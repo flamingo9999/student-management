@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Attendance System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="qr-code.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <!-- Header Section -->
+                <div class="text-center mb-4 text-white">
+                    <h2 class="mb-2"><i class="fas fa-qrcode me-2"></i>QR Code Attendance System</h2>
+                    <p class="opacity-75">Generate and manage attendance QR codes for your classes</p>
+                </div>
+
+                <!-- Main Card -->
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h4 class="mb-0"><i class="fas fa-qr-code me-2"></i>Attendance QR Code</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- Class Selection -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="classSelect" class="form-label fw-bold">Select Class</label>
+                                <select class="form-select" id="classSelect">
+                                    <option value="">Choose a class...</option>
+                                    <option value="Angular">Angular</option>
+                                    <option value="C++">C++</option>
+                                    <option value="ASP.Net">ASP.Net</option>
+                                    <option value="C">C#</option>
+                                    <option value="JavaScript">JavaScript</option>
+                                    <option value="Python">Python</option>
+                                    <option value="Database Design">Database Design</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="durationSelect" class="form-label fw-bold">Session Duration</label>
+                                <select class="form-select" id="durationSelect">
+                                    <option value="5">5 minutes</option>
+                                    <option value="10">10 minutes</option>
+                                    <option value="15" selected>15 minutes</option>
+                                    <option value="30">30 minutes</option>
+                                    <option value="60">60 minutes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- QR Code Display -->
+                        <div class="text-center mb-4">
+                            <div class="qr-container bg-light p-4 rounded-3">
+                                <div id="qrcode"></div>
+                            </div>
+                            <!-- Session Info -->
+                            <div class="mt-3">
+                                <div class="alert alert-info d-inline-block">
+                                    <i class="fas fa-clock me-2"></i>
+                                    <strong>Session expires:</strong> <span id="expirationTime"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Session URL -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Session URL</label>
+                            <div class="input-group">
+                                <input 
+                                    type="text" 
+                                    class="form-control session-url" 
+                                    id="sessionUrl" 
+                                    readonly
+                                >
+                                <button 
+                                    class="btn btn-outline-primary" 
+                                    type="button" 
+                                    id="copyButton"
+                                >
+                                    <i class="fas fa-copy me-1"></i> Copy
+                                </button>
+                            </div>
+                            <small class="text-muted">Share this URL with students who can't scan the QR code</small>
+                        </div>
+
+                        <!-- Session Details -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Session ID</h6>
+                                        <code class="fs-5 text-primary" id="sessionId"></code>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title">Status</h6>
+                                        <span class="badge bg-success fs-6" id="statusBadge">
+                                            <i class="fas fa-check-circle me-1"></i> Active
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Statistics -->
+                        <div class="mt-4 pt-3 border-top">
+                            <h5 class="text-center mb-3">Session Statistics</h5>
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <div class="stat-number text-primary fs-2" id="attendanceCount">0</div>
+                                        <div class="stat-label">Students Present</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <div class="stat-number text-info fs-2" id="totalStudents">25</div>
+                                        <div class="stat-label">Total Students</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-item">
+                                        <div class="stat-number text-success fs-2" id="attendancePercentage">0%</div>
+                                        <div class="stat-label">Attendance Rate</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="instructions mt-4">
+                    <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i>How to Use</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>For Teachers:</h6>
+                            <ol>
+                                <li>Select your class and session duration</li>
+                                <li>Display the QR code to students</li>
+                                <li>Share the session URL if needed</li>
+                                <li>Monitor attendance in real-time</li>
+                                <li>End session when class is over</li>
+                            </ol>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>For Students:</h6>
+                            <ol>
+                                <li>Open your phone's camera or QR scanner app</li>
+                                <li>Scan the displayed QR code</li>
+                                <li>Follow the instructions to mark attendance</li>
+                                <li>Attendance will be recorded automatically</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
